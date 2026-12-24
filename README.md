@@ -1,6 +1,6 @@
-# E4
+# LegoRCA
 
-E4 is a Python framework for diagnosing root causes from normalized telemetry. For a new dataset, begin with an adapter and a domain brief. Then prepare either the shipped compatible paper library or a clean-slate library, and use an explicit model client for diagnosis. Prompt export, validation, and library preparation are deterministic; model requests happen only when your code calls the selected client.
+LegoRCA is a Python framework for diagnosing root causes from normalized telemetry. For a new dataset, begin with an adapter and a domain brief. Then prepare either the shipped compatible paper library or a clean-slate library, and use an explicit model client for diagnosis. Prompt export, validation, and library preparation are deterministic; model requests happen only when your code calls the selected client.
 
 ## Install
 
@@ -14,7 +14,7 @@ python -m pip install -e .
 
 ## Choose a model client
 
-E4 includes lightweight clients for OpenAI's Responses API and a local Ollama server. Both implement `complete(prompt: str) -> str`; no provider SDK is required by these clients. Choose a JSON-capable model that fits your budget and hardware.
+LegoRCA includes lightweight clients for OpenAI's Responses API and a local Ollama server. Both implement `complete(prompt: str) -> str`; no provider SDK is required by these clients. Choose a JSON-capable model that fits your budget and hardware.
 
 ### OpenAI API
 
@@ -27,12 +27,12 @@ export OPENAI_MODEL="your-model-id"
 
 ```python
 import os
-from e4 import OpenAIClient
+from LegoRCA import OpenAIClient
 
 model_client = OpenAIClient(model=os.environ["OPENAI_MODEL"])
 ```
 
-The client reads `OPENAI_API_KEY` if `api_key` is omitted. It uses JSON mode by default; E4 still validates each response against its own contract. See the [OpenAI API quickstart](https://developers.openai.com/api/docs/quickstart), [Responses API reference](https://developers.openai.com/api/reference/resources/responses/methods/create), and [JSON mode/Structured Outputs guide](https://developers.openai.com/api/docs/guides/structured-outputs?api-mode=responses).
+The client reads `OPENAI_API_KEY` if `api_key` is omitted. It uses JSON mode by default; LegoRCA still validates each response against its own contract. See the [OpenAI API quickstart](https://developers.openai.com/api/docs/quickstart), [Responses API reference](https://developers.openai.com/api/reference/resources/responses/methods/create), and [JSON mode/Structured Outputs guide](https://developers.openai.com/api/docs/guides/structured-outputs?api-mode=responses).
 
 ### Local Ollama
 
@@ -61,7 +61,7 @@ curl -fsS http://localhost:11434/api/tags
 
 ```python
 import os
-from e4 import OllamaClient
+from LegoRCA import OllamaClient
 
 model_client = OllamaClient(model=os.environ["OLLAMA_MODEL"])
 ```
@@ -78,10 +78,10 @@ print(model_client.complete('Return exactly one JSON object: {"ok":true}'))
 
 ## 1. Describe the task and data
 
-Start from the fillable [domain brief template](e4/prompts/resources/domain_brief_template.md):
+Start from the fillable [domain brief template](LegoRCA/prompts/resources/domain_brief_template.md):
 
 ```bash
-cp e4/prompts/resources/domain_brief_template.md domain.md
+cp LegoRCA/prompts/resources/domain_brief_template.md domain.md
 ```
 
 Fill in the diagnostic goal and accepted output, rankable entity identities, and the exact tables, columns, links, windows, timestamp origins/units, physical units, availability, and missing-value behavior. Include sanitized public or development examples where useful. Mark unknown facts as unknown; do not guess.
@@ -92,18 +92,18 @@ Keep information sources separate:
 - `metadata.json`: public schema or source facts that the adapter author may rely on.
 - `samples.txt`: small sanitized example rows, if available.
 
-The packaged system prompts supply the generic E4 contracts; `domain.md`, `metadata.json`, and samples provide your domain-specific facts. Do not include scored labels, known answers, or incident-specific hints. For a filled brief example, see [bank_domain_brief.md](e4/prompts/resources/bank_domain_brief.md); generic prompts do not load it unless Bank is selected explicitly.
+The packaged system prompts supply the generic LegoRCA contracts; `domain.md`, `metadata.json`, and samples provide your domain-specific facts. Do not include scored labels, known answers, or incident-specific hints. For a filled brief example, see [bank_domain_brief.md](LegoRCA/prompts/resources/bank_domain_brief.md); generic prompts do not load it unless Bank is selected explicitly.
 
 ## 2. Develop and validate the adapter
 
 Export the adapter prompt with your task, public metadata, and sanitized samples:
 
 ```bash
-e4 adapter-prompt samples.txt \
+LegoRCA adapter-prompt samples.txt \
   --domain-file domain.md \
   --metadata-file metadata.json > adapter_prompt.md
 
-e4 adapter-template > adapter_template.py
+LegoRCA adapter-template > adapter_template.py
 ```
 
 Use the selected `model_client` to generate the adapter response. It must be strict JSON with either:
@@ -123,7 +123,7 @@ Path("adapter_response.json").write_text(adapter_response, encoding="utf-8")
 Save the complete model response as `adapter_response.json`. Fill `adapter_config.json` with runtime values matching its generated `config_schema`, then validate without executing the submitted source:
 
 ```bash
-e4 adapter-validate adapter_response.json --config adapter_config.json
+LegoRCA adapter-validate adapter_response.json --config adapter_config.json
 ```
 
 `adapter-validate` checks the JSON envelope, source syntax and fixed adapter interface, config schema, and config values. It does not execute Python. A `needs_input` result means the missing information must be supplied before loading.
@@ -134,7 +134,7 @@ Load a ready adapter explicitly in Python. This step executes trusted integratio
 import json
 from pathlib import Path
 
-from e4 import load_adapter_submission
+from LegoRCA import load_adapter_submission
 
 response = Path("adapter_response.json").read_text(encoding="utf-8")
 config = json.loads(Path("adapter_config.json").read_text(encoding="utf-8"))
@@ -150,13 +150,13 @@ The four required adapter methods are `get_schema()`, `get_windows()`, `extract_
 Export the default paper-bootstrap prompt:
 
 ```bash
-e4 initialization-prompt domain.md --schema schema.json > bootstrap_prompt.md
+LegoRCA initialization-prompt domain.md --schema schema.json > bootstrap_prompt.md
 ```
 
 Or choose clean-slate generation, which excludes shipped operators and books from the callable inventory:
 
 ```bash
-e4 initialization-prompt domain.md --schema schema.json \
+LegoRCA initialization-prompt domain.md --schema schema.json \
   --clean-slate > clean_slate_prompt.md
 ```
 
@@ -165,7 +165,7 @@ These commands export prompts; they do not call a model. Use the same `model_cli
 ```python
 from pathlib import Path
 
-from e4 import apply_library_submission, prepare_library
+from LegoRCA import apply_library_submission, prepare_library
 
 mode = "paper"  # choose "clean_slate" for an empty executable starting point
 base = prepare_library(schema, mode=mode)
@@ -188,22 +188,22 @@ Paper mode uses a partial reconstruction of the reported starter families; see [
 
 | Purpose | Source |
 | --- | --- |
-| Adapter instructions | [`e4/prompts/resources/adapter_system.md`](e4/prompts/resources/adapter_system.md), rendered by [`e4/data/agent_prompt.py`](e4/data/agent_prompt.py) |
-| Adapter response schema and source scaffold | [`e4/data/resources/adapter_response.schema.json`](e4/data/resources/adapter_response.schema.json), [`e4/data/resources/adapter_template.py.txt`](e4/data/resources/adapter_template.py.txt), and [`e4/data/submissions.py`](e4/data/submissions.py) |
-| Fillable task brief | [`e4/prompts/resources/domain_brief_template.md`](e4/prompts/resources/domain_brief_template.md) |
-| Shared initialization instructions | [`e4/prompts/resources/initialization_system.md`](e4/prompts/resources/initialization_system.md) |
-| Paper-default bootstrap | [`e4/prompts/resources/bootstrap_system.md`](e4/prompts/resources/bootstrap_system.md) |
-| Clean-slate generation | [`e4/prompts/resources/clean_slate_system.md`](e4/prompts/resources/clean_slate_system.md) |
-| Typed source contract and examples | [`e4/prompts/authoring.py`](e4/prompts/authoring.py), [`e4/prompts/examples.py`](e4/prompts/examples.py) |
-| Runtime retrieval/composition/authoring | [`e4/prompts/templates.py`](e4/prompts/templates.py): `format_select_prompt`, `format_compose_prompt`, `format_evolve_prompt`, and `format_serve_prompt` |
-| Structured library submission | [`e4/bootstrap.py`](e4/bootstrap.py): `parse_library_submission` and `apply_library_submission` |
+| Adapter instructions | [`LegoRCA/prompts/resources/adapter_system.md`](LegoRCA/prompts/resources/adapter_system.md), rendered by [`LegoRCA/data/agent_prompt.py`](LegoRCA/data/agent_prompt.py) |
+| Adapter response schema and source scaffold | [`LegoRCA/data/resources/adapter_response.schema.json`](LegoRCA/data/resources/adapter_response.schema.json), [`LegoRCA/data/resources/adapter_template.py.txt`](LegoRCA/data/resources/adapter_template.py.txt), and [`LegoRCA/data/submissions.py`](LegoRCA/data/submissions.py) |
+| Fillable task brief | [`LegoRCA/prompts/resources/domain_brief_template.md`](LegoRCA/prompts/resources/domain_brief_template.md) |
+| Shared initialization instructions | [`LegoRCA/prompts/resources/initialization_system.md`](LegoRCA/prompts/resources/initialization_system.md) |
+| Paper-default bootstrap | [`LegoRCA/prompts/resources/bootstrap_system.md`](LegoRCA/prompts/resources/bootstrap_system.md) |
+| Clean-slate generation | [`LegoRCA/prompts/resources/clean_slate_system.md`](LegoRCA/prompts/resources/clean_slate_system.md) |
+| Typed source contract and examples | [`LegoRCA/prompts/authoring.py`](LegoRCA/prompts/authoring.py), [`LegoRCA/prompts/examples.py`](LegoRCA/prompts/examples.py) |
+| Runtime retrieval/composition/authoring | [`LegoRCA/prompts/templates.py`](LegoRCA/prompts/templates.py): `format_select_prompt`, `format_compose_prompt`, `format_evolve_prompt`, and `format_serve_prompt` |
+| Structured library submission | [`LegoRCA/bootstrap.py`](LegoRCA/bootstrap.py): `parse_library_submission` and `apply_library_submission` |
 
 ## 4. Run diagnosis
 
 A prepared `LibraryManager` can be passed to `DiagnosisEngine`. The model object must provide `complete(prompt: str) -> str` for the runtime diagnosis stages.
 
 ```python
-from e4 import BudgetStopPolicy, DiagnosisEngine
+from LegoRCA import BudgetStopPolicy, DiagnosisEngine
 
 engine = DiagnosisEngine(
     model=model_client,       # supplied by your application
@@ -218,10 +218,10 @@ print(result.status, result.stage, result.answer)
 
 ## 5. Citing our work
 
-If you use E4 in your research, please cite [Agentic RCA for Internet-Scale Services Using Constrained Creativity](https://arxiv.org/abs/2610.08622).
+If you use LegoRCA in your research, please cite [Agentic RCA for Internet-Scale Services Using Constrained Creativity](https://arxiv.org/abs/2610.08622).
 
 ```bibtex
-@misc{sinha2026e4,
+@misc{sinha2026LegoRCA,
   title         = {Agentic {RCA} for Internet-Scale Services Using Constrained Creativity},
   author        = {Sayan Sinha and Vipul Harsh and B. Aditya Prakash
                    and Vyas Sekar and Hui Zhang},
@@ -236,4 +236,4 @@ If you use E4 in your research, please cite [Agentic RCA for Internet-Scale Serv
 
 ## 6. License
 
-E4 project code is licensed under [Apache License 2.0](LICENSE); see [NOTICE](NOTICE). External datasets, model weights, and provider services are not relicensed by this project and retain their own terms.
+LegoRCA project code is licensed under [Apache License 2.0](LICENSE); see [NOTICE](NOTICE). External datasets, model weights, and provider services are not relicensed by this project and retain their own terms.
