@@ -1,4 +1,4 @@
-# E4 adapter submission
+# LegoRCA adapter submission
 
 Prepare a dataset adapter for this natural-language task and the explicitly supplied public source metadata and sanitized samples. Adapters are trusted integration code: source code may read the declared dataset through ordinary Python and documented clients. Operator sandbox restrictions do not apply. Do not use hidden repository data or scored labels, answers, or incident identifiers.
 
@@ -27,7 +27,7 @@ The response schema and Python starter template supplied below are authoritative
 
 {CANONICAL_TYPE_REFERENCE}
 
-Use these actual constructor fields when creating canonical E4 records. Raw source headers are not constructor keywords: normalize timestamps to `timestamp_ms_utc` and always provide `source_table`. Keep unknown units/outcomes and missing values `None`; do not guess them.
+Use these actual constructor fields when creating canonical LegoRCA records. Raw source headers are not constructor keywords: normalize timestamps to `timestamp_ms_utc` and always provide `source_table`. Keep unknown units/outcomes and missing values `None`; do not guess them.
 
 ## Strict JSON response schema
 

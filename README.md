@@ -4,13 +4,15 @@ LegoRCA is a Python framework for diagnosing root causes from normalized telemet
 
 ## Install
 
-Requires Python 3.10 or newer.
+Run these commands from the repository root with Python 3.10 or newer.
 
 ```bash
 python3.10 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e .
 ```
+
+Verify the installation with `LegoRCA --help` and `python -c "import LegoRCA"`. Both names are case-sensitive.
 
 ## Choose a model client
 
@@ -120,7 +122,7 @@ adapter_response = model_client.complete(Path("adapter_prompt.md").read_text(enc
 Path("adapter_response.json").write_text(adapter_response, encoding="utf-8")
 ```
 
-Save the complete model response as `adapter_response.json`. Fill `adapter_config.json` with runtime values matching its generated `config_schema`, then validate without executing the submitted source:
+For a `ready` response, fill `adapter_config.json` with runtime values matching its generated `config_schema`, then validate without executing the submitted source:
 
 ```bash
 LegoRCA adapter-validate adapter_response.json --config adapter_config.json
@@ -221,7 +223,7 @@ print(result.status, result.stage, result.answer)
 If you use LegoRCA in your research, please cite [Agentic RCA for Internet-Scale Services Using Constrained Creativity](https://arxiv.org/abs/2610.08622).
 
 ```bibtex
-@misc{sinha2026LegoRCA,
+@misc{sinha2026legorca,
   title         = {Agentic {RCA} for Internet-Scale Services Using Constrained Creativity},
   author        = {Sayan Sinha and Vipul Harsh and B. Aditya Prakash
                    and Vyas Sekar and Hui Zhang},
@@ -236,4 +238,4 @@ If you use LegoRCA in your research, please cite [Agentic RCA for Internet-Scale
 
 ## 6. License
 
-LegoRCA project code is licensed under [Apache License 2.0](LICENSE); see [NOTICE](NOTICE). External datasets, model weights, and provider services are not relicensed by this project and retain their own terms.
+LegoRCA is licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for attribution. External datasets, model weights, and provider services are not relicensed by this project and retain their own terms.

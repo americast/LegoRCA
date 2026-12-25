@@ -34,18 +34,18 @@ from benchmarks.bank_onboarding import (
     build_bank_adapter_prompt,
     validate_bank_adapter_submission,
 )
-from e4.bootstrap import LibrarySubmissionError, apply_library_submission, parse_library_submission
-from e4.controller.controller import _to_ranked_answer
-from e4.controller.library import LibraryManager
-from e4.dag import SerialExecutor, verify_dag
-from e4.data.record_store import TelemetryRecordStore
-from e4.data.submissions import AdapterSubmissionError, load_adapter_submission, parse_adapter_submission, validate_adapter_config
-from e4.onboarding import normalize_dataset_schema, prepare_library
-from e4.oracle import GroundTruthOracle
-from e4.prompts import render_initialization_prompt
-from e4.sandbox.runner import SubprocessRunner
-from e4.sandbox.views import TelemetryView
-from e4.types import EntityRef, RankedAnswer, ScoredCandidates, Window
+from LegoRCA.bootstrap import LibrarySubmissionError, apply_library_submission, parse_library_submission
+from LegoRCA.controller.controller import _to_ranked_answer
+from LegoRCA.controller.library import LibraryManager
+from LegoRCA.dag import SerialExecutor, verify_dag
+from LegoRCA.data.record_store import TelemetryRecordStore
+from LegoRCA.data.submissions import AdapterSubmissionError, load_adapter_submission, parse_adapter_submission, validate_adapter_config
+from LegoRCA.onboarding import normalize_dataset_schema, prepare_library
+from LegoRCA.oracle import GroundTruthOracle
+from LegoRCA.prompts import render_initialization_prompt
+from LegoRCA.sandbox.runner import SubprocessRunner
+from LegoRCA.sandbox.views import TelemetryView
+from LegoRCA.types import EntityRef, RankedAnswer, ScoredCandidates, Window
 
 SAMPLE_PATH = ROOT / "config" / "bank_sample.json"
 CASES_DIR = ROOT / "data" / "prepared" / "bank" / "public" / "cases"
@@ -500,8 +500,8 @@ class _CachedAdapter:
     """Public cached adapter view backed by normalized JSONL partitions."""
 
     def __init__(self, directory: Path):
-        from e4.data.record_store import TelemetryRecordStore
-        from e4.onboarding import normalize_dataset_schema
+        from LegoRCA.data.record_store import TelemetryRecordStore
+        from LegoRCA.onboarding import normalize_dataset_schema
 
         meta = json.loads((directory / "cache_manifest.json").read_text(encoding="utf-8"))
         self.case_id = meta["case_id"]
@@ -540,8 +540,8 @@ class _CachedAdapter:
 
 def _ensure_public_caches(run_root: Path, case_ids: list[str], adapter_response: Mapping[str, Any],
                           source_hash: str) -> dict[str, Path]:
-    from e4.data.record_store import TelemetryRecordStore
-    from e4.onboarding import normalize_dataset_schema
+    from LegoRCA.data.record_store import TelemetryRecordStore
+    from LegoRCA.onboarding import normalize_dataset_schema
 
     cache_base = run_root / "public_cache" / source_hash
     cache_base.mkdir(parents=True, exist_ok=True)
@@ -595,7 +595,7 @@ def _ensure_public_caches(run_root: Path, case_ids: list[str], adapter_response:
 def _gate_new_playbooks(candidate: LibraryManager, response: Mapping[str, Any],
                         adapter_response: Mapping[str, Any], development_ids: list[str],
                         cases_dir: Path) -> dict[str, Any]:
-    from e4.sandbox.runner import SubprocessRunner
+    from LegoRCA.sandbox.runner import SubprocessRunner
 
     playbooks = response.get("playbooks", [])
     if not playbooks:
@@ -1429,7 +1429,7 @@ def run_campaign(
                     _write_skipped_chains(run_root, state, mode, seed, scored_ids,
                                           "shared adapter gate failed")
             return _finish_failure(run_root, state, profile, "adapter", adapter_stage, external_adapter_usage)
-        from e4.data.submissions import parse_adapter_submission
+        from LegoRCA.data.submissions import parse_adapter_submission
         adapter_response = parse_adapter_submission(response_raw)
     elif adapter_response is None:
         # Gate receipts cannot stand in for the exact structured source response.

@@ -15,7 +15,7 @@ from typing import Any
 from .adapter import AdapterConformanceError, BaseDatasetAdapter, check_adapter_conformance
 
 
-_RESOURCE_PACKAGE = "e4.data"
+_RESOURCE_PACKAGE = "LegoRCA.data"
 _SCHEMA_RESOURCE = "adapter_response.schema.json"
 _TEMPLATE_RESOURCE = "adapter_template.py.txt"
 _REQUIRED_FIELDS = {
@@ -30,11 +30,11 @@ _TYPE_ALIASES = {
     "collections.abc.Mapping": "Mapping",
     "typing.Iterator": "Iterator",
     "collections.abc.Iterator": "Iterator",
-    "e4.types.DatasetSchema": "DatasetSchema",
-    "e4.types.EntityRef": "EntityRef",
-    "e4.types.TelemetryRecord": "TelemetryRecord",
-    "e4.types.Window": "Window",
-    "e4.data.adapter.BaseDatasetAdapter": "BaseDatasetAdapter",
+    "LegoRCA.types.DatasetSchema": "DatasetSchema",
+    "LegoRCA.types.EntityRef": "EntityRef",
+    "LegoRCA.types.TelemetryRecord": "TelemetryRecord",
+    "LegoRCA.types.Window": "Window",
+    "LegoRCA.data.adapter.BaseDatasetAdapter": "BaseDatasetAdapter",
 }
 _REQUIRED_TYPES = {
     "__init__": ("Mapping[str,object]", "None"),
@@ -256,11 +256,11 @@ def _method_stub(function: ast.FunctionDef) -> bool:
             or isinstance(node.exc, ast.Call) and isinstance(node.exc.func, ast.Name) and node.exc.func.id == "NotImplementedError"
         ):
             return True
-    return "E4_ADAPTER_IMPLEMENTATION_REQUIRED" in ast.unparse(function)
+    return "LEGORCA_ADAPTER_IMPLEMENTATION_REQUIRED" in ast.unparse(function)
 
 
 def _validate_adapter_source(source: str) -> ast.Module:
-    if "E4_ADAPTER_IMPLEMENTATION_REQUIRED" in source:
+    if "LEGORCA_ADAPTER_IMPLEMENTATION_REQUIRED" in source:
         raise AdapterSubmissionError("source", "adapter template placeholders must be implemented")
     try:
         tree = ast.parse(source)
@@ -269,7 +269,7 @@ def _validate_adapter_source(source: str) -> ast.Module:
 
     imports_base = any(
         isinstance(node, ast.ImportFrom)
-        and node.module == "e4.data.adapter"
+        and node.module == "LegoRCA.data.adapter"
         and any(alias.name == "BaseDatasetAdapter" and alias.asname is None for alias in node.names)
         for node in tree.body
     )

@@ -5,12 +5,12 @@ from __future__ import annotations
 import json
 import unittest
 
-from e4.controller.controller import DiagnosisController, _bounded_answer_summary
-from e4.controller.library import LibraryManager, Playbook
-from e4.oracle import Decision
-from e4.registry import OperatorRegistry, OperatorSpec
-from e4.sandbox.runner import InProcessRunner
-from e4.types import (
+from LegoRCA.controller.controller import DiagnosisController, _bounded_answer_summary
+from LegoRCA.controller.library import LibraryManager, Playbook
+from LegoRCA.oracle import Decision
+from LegoRCA.registry import OperatorRegistry, OperatorSpec
+from LegoRCA.sandbox.runner import InProcessRunner
+from LegoRCA.types import (
     ColumnSchema,
     DatasetSchema,
     EntityRef,

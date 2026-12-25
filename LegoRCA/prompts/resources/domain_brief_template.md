@@ -9,7 +9,7 @@ Replace the bracketed guidance with facts you can support. Write `unknown` when 
 - Candidate ontology: [Allowed component identities and their source. Explain whether non-component IDs exist.]
 - Required output: [Ranking, top-k, component-plus-time, abstention, ...]
 - Acceptance and abstention: [What supports a candidate? When should the system decline to attribute?]
-- Scope limit: [Which output dimensions are not supported by the current E4 contract?]
+- Scope limit: [Which output dimensions are not supported by the current LegoRCA contract?]
 
 ## Data and acquisition
 

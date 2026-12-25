@@ -85,8 +85,8 @@ import json
 from collections.abc import Iterator, Mapping
 from pathlib import Path
 
-from e4.data.adapter import BaseDatasetAdapter
-from e4.types import ColumnSchema, DatasetSchema, EntityRef, LogRecord, MetricRecord, SpanRecord, TableSchema, TelemetryRecord, Window
+from LegoRCA.data.adapter import BaseDatasetAdapter
+from LegoRCA.types import ColumnSchema, DatasetSchema, EntityRef, LogRecord, MetricRecord, SpanRecord, TableSchema, TelemetryRecord, Window
 
 _TABLES = {
     "bank/metric_container.csv": ("metric/metric_container.csv", "metric"),
@@ -300,8 +300,8 @@ class BankOnboardingProfileTests(unittest.TestCase):
             self.assertTrue(any("milliseconds" in error["message"] for error in bad_milliseconds["errors"]))
 
             delegated = _BANK_ADAPTER_SOURCE.replace(
-                "from e4.data.adapter import BaseDatasetAdapter",
-                "from e4.data.adapter import BaseDatasetAdapter\nfrom adapters.bank_adapter import BankAdapter",
+                "from LegoRCA.data.adapter import BaseDatasetAdapter",
+                "from LegoRCA.data.adapter import BaseDatasetAdapter\nfrom adapters.bank_adapter import BankAdapter",
             )
             forbidden = validate_bank_adapter_submission(
                 {"status": "ready", "source": delegated, "config_schema": schema},

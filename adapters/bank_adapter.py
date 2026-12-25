@@ -7,8 +7,8 @@ import json
 from pathlib import Path
 from typing import Any, Iterator, Sequence
 
-from e4.data.adapter import BaseDatasetAdapter
-from e4.types import (
+from LegoRCA.data.adapter import BaseDatasetAdapter
+from LegoRCA.types import (
     ColumnSchema,
     DatasetSchema,
     EntityRef,
@@ -26,7 +26,7 @@ class BankAdapterSchemaError(ValueError):
 
 
 class BankAdapter(BaseDatasetAdapter):
-    """Adapts OpenRCA Bank incident cases to the E4 TelemetrySource contract."""
+    """Adapts OpenRCA Bank incident cases to the LegoRCA TelemetrySource contract."""
 
     def __init__(self, case_dir: Path | str):
         self.case_dir = Path(case_dir)

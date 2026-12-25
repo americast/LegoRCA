@@ -14,14 +14,14 @@ from pathlib import Path
 from typing import Any
 
 from adapters.bank_adapter import BankAdapter
-from e4.data.adapter import AdapterConformanceError
-from e4.data.submissions import (
+from LegoRCA.data.adapter import AdapterConformanceError
+from LegoRCA.data.submissions import (
     AdapterInputRequired,
     AdapterSubmissionError,
     load_adapter_submission,
     parse_adapter_submission,
 )
-from e4.types import EntityRef, LogRecord, MetricRecord, SpanRecord, Window
+from LegoRCA.types import EntityRef, LogRecord, MetricRecord, SpanRecord, Window
 
 
 _REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
@@ -157,7 +157,7 @@ def build_bank_adapter_prompt(cases_dir: Path | str, development_ids: Sequence[s
     domain_brief = """OpenRCA Bank adapter task: diagnose the listed incident using telemetry and rank observed backend/service components in the top three. Preserve component identity as `EntityRef(role='service', identifier=cmdb_id)`. Application transaction codes (`tc`) are opaque KPI context, not rankable service identities; represent each nonempty `rr`, `sr`, `cnt`, and `mrt` projection under entity role `app_kpi`, keep `tc` in record details, and never map a transaction code to a component. Missing trace success remains `None`. The trace `duration` field has unknown physical units: preserve its raw numeric value in `SpanRecord.duration_ms` with no unit declaration and do not claim it is milliseconds. Metric units and the meanings of `rr`, `sr`, `cnt`, and `mrt` are undeclared. Preserve source-row linkage in `details['origin_row_id']` when one app input row emits multiple canonical metric records."""
     public_metadata_text = """The JSON below contains only filtered public `alert.json` keys from the configured development cases. Key names are raw source keys, not a derived `windows` object. `analysis_window_start_epoch_ms_utc` is the reference start, `alert_window_start_epoch_ms_utc` is reference end and alert start, and `alert_window_end_epoch_ms_utc` is alert end. These bounds are already UTC milliseconds; never apply the displayed timezone offset again. Use the exact logical table names and normalized column/kind/unit facts in `normalized_expected_schema`, omitting tables whose input file is absent from a runtime case. At runtime accept only a `case_dir` configuration and inspect that case's `alert.json` and `source_dates/<date>/{metric,trace,log}/` files. For timestamp conversion prefer `source_date_timestamp_units[date][relative_path]`; only use `timestamp_unit_in_source_files[relative_path]` when the date-specific entry is missing. The public source can contain seconds and milliseconds; normalize both correctly, do not hard-code either unit for every date. Filter records to the reference and alert half-open UTC millisecond windows. A file that exists but has no rows remains declared and streams an empty iterator. Do not use benchmark/evaluator code, other adapters, private labels, or incident identifiers.""" + "\n\n" + json.dumps(raw_metadata, indent=2, ensure_ascii=False, sort_keys=True)
     sample_data_text = json.dumps(sample_data, indent=2, ensure_ascii=False, sort_keys=True)
-    from e4.data.agent_prompt import get_adapter_generation_prompt
+    from LegoRCA.data.agent_prompt import get_adapter_generation_prompt
 
     return get_adapter_generation_prompt(
         sample_data_text,

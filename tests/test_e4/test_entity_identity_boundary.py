@@ -7,14 +7,14 @@ import json
 import unittest
 
 from adapters.bank_library import build_bank_registry, get_bank_contrast_playbook, get_bank_seed_playbook
-from e4.controller.controller import DiagnosisController, _to_ranked_answer
-from e4.controller.library import LibraryManager, Playbook
-from e4.dag import SerialExecutor, verify_dag
-from e4.data.adapter import BaseDatasetAdapter
-from e4.oracle import BudgetStopPolicy
-from e4.sandbox.runner import InProcessRunner
-from e4.sandbox.views import EntityRefView, TelemetryView
-from e4.types import (
+from LegoRCA.controller.controller import DiagnosisController, _to_ranked_answer
+from LegoRCA.controller.library import LibraryManager, Playbook
+from LegoRCA.dag import SerialExecutor, verify_dag
+from LegoRCA.data.adapter import BaseDatasetAdapter
+from LegoRCA.oracle import BudgetStopPolicy
+from LegoRCA.sandbox.runner import InProcessRunner
+from LegoRCA.sandbox.views import EntityRefView, TelemetryView
+from LegoRCA.types import (
     ColumnSchema, DatasetSchema, EntityRef, Evidence, MetricRecord,
     RankedAnswer, SpanRecord, TableSchema, Window,
 )

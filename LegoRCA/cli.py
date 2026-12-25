@@ -1,4 +1,4 @@
-"""Command line interface for E4."""
+"""Command line interface for LegoRCA."""
 
 from __future__ import annotations
 
@@ -48,10 +48,10 @@ def _missing_adapter_config_fields(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(prog="e4", description="E4 Root-Cause Analysis Framework CLI")
+    parser = argparse.ArgumentParser(prog="LegoRCA", description="LegoRCA Root-Cause Analysis Framework CLI")
     subparsers = parser.add_subparsers(dest="command")
 
-    setup_parser = subparsers.add_parser("setup", help="Initialize E4 workspace and sample mapping")
+    setup_parser = subparsers.add_parser("setup", help="Initialize LegoRCA workspace and sample mapping")
     setup_parser.add_argument("dir", nargs="?", default=".", help="Target directory (default: current directory)")
 
     prompt_parser = subparsers.add_parser("adapter-prompt", help="Generate AI prompt to create an adapter for your data")

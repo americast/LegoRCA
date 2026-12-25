@@ -9,16 +9,16 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-import e4
-from e4.cli import main
-from e4.data.agent_prompt import get_adapter_generation_prompt
-from e4.data.submissions import adapter_code_template, adapter_submission_schema
+import LegoRCA
+from LegoRCA.cli import main
+from LegoRCA.data.agent_prompt import get_adapter_generation_prompt
+from LegoRCA.data.submissions import adapter_code_template, adapter_submission_schema
 
 
 def _submission_source() -> str:
     return '''from collections.abc import Iterator, Mapping
-from e4.data.adapter import BaseDatasetAdapter
-from e4.types import DatasetSchema, EntityRef, TelemetryRecord, Window
+from LegoRCA.data.adapter import BaseDatasetAdapter
+from LegoRCA.types import DatasetSchema, EntityRef, TelemetryRecord, Window
 
 class DatasetAdapter(BaseDatasetAdapter):
     def __init__(self, config: Mapping[str, object]) -> None:
@@ -51,9 +51,9 @@ class AdapterSubmissionPromptTests(unittest.TestCase):
             "validate_adapter_config",
             "load_adapter_submission",
         ):
-            self.assertTrue(callable(getattr(e4, name)))
-        self.assertTrue(issubclass(e4.AdapterSubmissionError, Exception))
-        self.assertTrue(issubclass(e4.AdapterInputRequired, e4.AdapterSubmissionError))
+            self.assertTrue(callable(getattr(LegoRCA, name)))
+        self.assertTrue(issubclass(LegoRCA.AdapterSubmissionError, Exception))
+        self.assertTrue(issubclass(LegoRCA.AdapterInputRequired, LegoRCA.AdapterSubmissionError))
 
     def test_adapter_prompt_embeds_authoritative_schema_and_template(self):
         response_schema = adapter_submission_schema()
@@ -83,7 +83,7 @@ class AdapterSubmissionPromptTests(unittest.TestCase):
         self.assertNotIn("```json", prompt)
 
     def test_adapter_template_cli_prints_python_scaffold(self):
-        with patch.object(sys, "argv", ["e4", "adapter-template"]):
+        with patch.object(sys, "argv", ["LegoRCA", "adapter-template"]):
             output = io.StringIO()
             with contextlib.redirect_stdout(output):
                 main()
@@ -103,8 +103,8 @@ class AdapterSubmissionPromptTests(unittest.TestCase):
                     "additionalProperties": False,
                 },
             }), encoding="utf-8")
-            with patch.object(sys, "argv", ["e4", "adapter-validate", str(response_path)]), patch(
-                "e4.data.submissions.load_adapter_submission"
+            with patch.object(sys, "argv", ["LegoRCA", "adapter-validate", str(response_path)]), patch(
+                "LegoRCA.data.submissions.load_adapter_submission"
             ) as load_submission:
                 output = io.StringIO()
                 with contextlib.redirect_stdout(output):
@@ -128,7 +128,7 @@ class AdapterSubmissionPromptTests(unittest.TestCase):
                     "additionalProperties": False,
                 },
             }), encoding="utf-8")
-            with patch.object(sys, "argv", ["e4", "adapter-validate", str(response_path)]):
+            with patch.object(sys, "argv", ["LegoRCA", "adapter-validate", str(response_path)]):
                 output = io.StringIO()
                 with contextlib.redirect_stdout(output):
                     main()
@@ -147,7 +147,7 @@ class AdapterSubmissionPromptTests(unittest.TestCase):
                     "reason": "Source timestamps cannot be normalized without their unit.",
                 }],
             }), encoding="utf-8")
-            with patch.object(sys, "argv", ["e4", "adapter-validate", str(response_path)]):
+            with patch.object(sys, "argv", ["LegoRCA", "adapter-validate", str(response_path)]):
                 output = io.StringIO()
                 with contextlib.redirect_stdout(output):
                     main()
@@ -159,7 +159,7 @@ class AdapterSubmissionPromptTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             response_path = Path(directory) / "adapter.json"
             response_path.write_text("not json", encoding="utf-8")
-            with patch.object(sys, "argv", ["e4", "adapter-validate", str(response_path)]):
+            with patch.object(sys, "argv", ["LegoRCA", "adapter-validate", str(response_path)]):
                 output = io.StringIO()
                 with contextlib.redirect_stdout(output), self.assertRaises(SystemExit) as raised:
                     main()

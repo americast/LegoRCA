@@ -9,16 +9,16 @@ from types import MappingProxyType
 from pathlib import Path
 from unittest.mock import patch
 
-from e4.controller.library import LibraryManager, Playbook
-from e4.engine import DiagnosisEngine
-from e4.onboarding import (
+from LegoRCA.controller.library import LibraryManager, Playbook
+from LegoRCA.engine import DiagnosisEngine
+from LegoRCA.onboarding import (
     normalize_dataset_schema,
     paper_catalog,
     paper_reference_examples,
     prepare_library,
 )
-from e4.registry import OperatorSpec
-from e4.types import ColumnSchema, DatasetSchema, DiagnosticResult, TableSchema
+from LegoRCA.registry import OperatorSpec
+from LegoRCA.types import ColumnSchema, DatasetSchema, DiagnosticResult, TableSchema
 
 
 def _schema() -> DatasetSchema:
@@ -143,7 +143,7 @@ class LibraryModeTests(unittest.TestCase):
             def get_schema(self):
                 return _schema()
 
-        with patch("e4.engine.prepare_library", return_value=selected) as prepare, patch.object(
+        with patch("LegoRCA.engine.prepare_library", return_value=selected) as prepare, patch.object(
             engine.controller, "run_diagnostic", return_value=result
         ):
             self.assertIs(engine.diagnose(EmptyTelemetry()), result)

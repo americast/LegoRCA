@@ -8,7 +8,7 @@ from typing import Any, Mapping, Sequence
 from .authoring import authoring_contract_reference
 from .examples import SCORED_CANDIDATE_EXAMPLE
 
-SYSTEM_PROMPT = """You are E4, an expert Root-Cause Analysis (RCA) engine for distributed microservice systems.
+SYSTEM_PROMPT = """You are LegoRCA, an expert Root-Cause Analysis (RCA) engine for distributed microservice systems.
 Your goal is to identify the root-cause faulty component for the given incident.
 Output all answers strictly as JSON conforming to the requested schema. Do not include markdown code block backticks (like ```json) unless instructed.
 """

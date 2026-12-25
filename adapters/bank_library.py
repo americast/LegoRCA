@@ -6,10 +6,10 @@ import math
 from collections import defaultdict
 from typing import Any, Mapping
 
-from e4.controller.library import Playbook
-from e4.dag import VerifiedDAG
-from e4.registry import OperatorRegistry, OperatorSpec, ParameterSpec, PortSpec
-from e4.sandbox.views import (
+from LegoRCA.controller.library import Playbook
+from LegoRCA.dag import VerifiedDAG
+from LegoRCA.registry import OperatorRegistry, OperatorSpec, ParameterSpec, PortSpec
+from LegoRCA.sandbox.views import (
     Aggregate,
     AggregateRow,
     Candidate,
@@ -42,7 +42,7 @@ from e4.sandbox.views import (
     telemetry_view,
     top_k,
 )
-from e4.types import MetricRecord, RankedAnswer, SpanRecord
+from LegoRCA.types import MetricRecord, RankedAnswer, SpanRecord
 
 
 # Canonical consensus group aliases

@@ -60,7 +60,7 @@
       "purpose": "Propose observed components with supported native metric excursions.",
       "implementation": {
         "status": "implemented_generic",
-        "module": "e4.starters.paper",
+        "module": "LegoRCA.starters.paper",
         "semantics": "Full-window reference/alert metric contrast, preserving entity role, identifier, metric name, and unit; emits observed entities with support and a declared absolute-change threshold.",
         "reconstruction_assumptions": [
           "The paper does not publish the exact implementation equation or source code."
@@ -153,7 +153,7 @@
       "purpose": "Welch comparison over supported independent time-block means.",
       "implementation": {
         "status": "implemented_generic",
-        "module": "e4.starters.paper",
+        "module": "LegoRCA.starters.paper",
         "semantics": "Welch two-sample test over independent fixed-width time-block means; block means are the independent units.",
         "reconstruction_assumptions": [
           "The paper does not specify this implementation equation or its parameter defaults.",
@@ -169,7 +169,7 @@
       "purpose": "Block permutation test for a declared location statistic.",
       "implementation": {
         "status": "implemented_generic",
-        "module": "e4.starters.paper",
+        "module": "LegoRCA.starters.paper",
         "semantics": "Two-sided independent-block permutation test for mean difference.",
         "reconstruction_assumptions": [
           "The paper does not specify this implementation equation or its parameter defaults.",
@@ -185,7 +185,7 @@
       "purpose": "Block permutation test for a separately declared tail statistic.",
       "implementation": {
         "status": "implemented_generic",
-        "module": "e4.starters.paper",
+        "module": "LegoRCA.starters.paper",
         "semantics": "Two-sided independent-block permutation test for a separately selected quantile difference.",
         "reconstruction_assumptions": [
           "The paper does not specify this implementation equation or its parameter defaults.",
@@ -253,7 +253,7 @@
       "purpose": "Adjust scores using supported trace-local dependency edges and corroborated anomalies.",
       "implementation": {
         "status": "implemented_generic",
-        "module": "e4.starters.paper",
+        "module": "LegoRCA.starters.paper",
         "semantics": "Reconstruction: reduce a caller score only when an observed same-trace parent edge points to a child with eligible corroborating anomaly evidence; preserve source evidence unchanged.",
         "reconstruction_assumptions": [
           "The paper does not publish the exact implementation equation or source code."
@@ -268,7 +268,7 @@
       "purpose": "Normalize independent scorer votes and combine using explicit weights.",
       "implementation": {
         "status": "implemented_generic",
-        "module": "e4.starters.paper",
+        "module": "LegoRCA.starters.paper",
         "semantics": "Normalize each scorer within its declared family, average scorer votes within family, apply caller-supplied family weights, and retain eligible evidence unchanged.",
         "reconstruction_assumptions": [
           "The paper does not publish the exact implementation equation or source code."

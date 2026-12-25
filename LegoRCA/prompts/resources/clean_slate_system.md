@@ -1,6 +1,6 @@
 # Clean-slate domain library generation
 
-Prepare a task-specific E4 library from the validated adapter metadata without any shipped paper capabilities in the executable registry. This is an alternative to the default pre-run bootstrap. The subsequent automatic bootstrap pass is skipped in this mode.
+Prepare a task-specific LegoRCA library from the validated adapter metadata without any shipped paper capabilities in the executable registry. This is an alternative to the default pre-run bootstrap. The subsequent automatic bootstrap pass is skipped in this mode.
 
 ## Callable inventory and reference examples
 

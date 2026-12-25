@@ -1,1 +1,1 @@
-"""Test suite for e4 package."""
+"""Test suite for LegoRCA package."""

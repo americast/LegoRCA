@@ -6,12 +6,12 @@ This is the corrected adapter-first review checkpoint. Prompt export is offline.
 
 | Step | Purpose | Template |
 | --- | --- | --- |
-| 1 | Develop the dataset adapter from task prose, public metadata and samples; validate identities, time, schema and canonical records | [Adapter development](../e4/prompts/resources/adapter_system.md) |
+| 1 | Develop the dataset adapter from task prose, public metadata and samples; validate identities, time, schema and canonical records | [Adapter development](../LegoRCA/prompts/resources/adapter_system.md) |
 | 2 | Load the shipped compatible library by default; this is deterministic, not an LLM regeneration step | [Library implementation and gaps](PAPER_DEFAULT_LIBRARY.md) |
-| 2a | Optionally generate a task-specific library from an empty executable inventory | [Clean-slate generation](../e4/prompts/resources/clean_slate_system.md) |
-| 3 | Extend the shipped library before the first incident; allow playbook-only additions or an explicit no-change result | [Pre-run bootstrap](../e4/prompts/resources/bootstrap_system.md) |
-| 4 | Retrieve a valid playbook, then compose registered operators if needed | [SELECT and COMPOSE templates](../e4/prompts/templates.py) |
-| 5 | Author new source capabilities after failed diagnosis, then compose their use in a separate call | [EVOLVE and SERVE templates](../e4/prompts/templates.py) |
+| 2a | Optionally generate a task-specific library from an empty executable inventory | [Clean-slate generation](../LegoRCA/prompts/resources/clean_slate_system.md) |
+| 3 | Extend the shipped library before the first incident; allow playbook-only additions or an explicit no-change result | [Pre-run bootstrap](../LegoRCA/prompts/resources/bootstrap_system.md) |
+| 4 | Retrieve a valid playbook, then compose registered operators if needed | [SELECT and COMPOSE templates](../LegoRCA/prompts/templates.py) |
+| 5 | Author new source capabilities after failed diagnosis, then compose their use in a separate call | [EVOLVE and SERVE templates](../LegoRCA/prompts/templates.py) |
 
 ## Expected deliverables
 
@@ -26,24 +26,24 @@ Schema declarations, identity/time handling, table availability, missing values 
 
 Clean-slate generation replaces the default-library preparation path; it does not trigger another automatic bootstrap pass. Existing paper operators/playbooks can be shown as reference examples while remaining absent from the clean-slate registry.
 
-Every library-authoring prompt uses [shared generic instructions](../e4/prompts/resources/initialization_system.md), a domain brief and the installed [typed authoring reference](../e4/prompts/authoring.py). The [domain brief template](../e4/prompts/resources/domain_brief_template.md) is guidance; ordinary natural-language input is accepted.
+Every library-authoring prompt uses [shared generic instructions](../LegoRCA/prompts/resources/initialization_system.md), a domain brief and the installed [typed authoring reference](../LegoRCA/prompts/authoring.py). The [domain brief template](../LegoRCA/prompts/resources/domain_brief_template.md) is guidance; ordinary natural-language input is accepted.
 
 The adapter coding contract and deterministic parser/loader workflow are documented in [ADAPTER_SUBMISSIONS.md](ADAPTER_SUBMISSIONS.md).
 
 ## Bank information and human additions
 
-The [Bank brief](../e4/prompts/resources/bank_domain_brief.md) supplies task/schema facts, including exact raw headers, canonical field mappings, timestamp handling, opaque app identities, unknown units and missing source outcomes. The [optional analytical priors](../e4/prompts/resources/bank_domain_priors.md) remain opt-in and explicitly evaluation-informed.
+The [Bank brief](../LegoRCA/prompts/resources/bank_domain_brief.md) supplies task/schema facts, including exact raw headers, canonical field mappings, timestamp handling, opaque app identities, unknown units and missing source outcomes. The [optional analytical priors](../LegoRCA/prompts/resources/bank_domain_priors.md) remain opt-in and explicitly evaluation-informed.
 
 Shipped examples and their reconstructed algorithms are also human-supplied information. The caller retains supplied prompts/domain inputs and generated code/DAG artifacts; any later assessment of their use and benefit is separate from the model response. Benefit remains unmeasured. The [fidelity report](PAPER_DEFAULT_LIBRARY.md) distinguishes six runnable families from the complete 19-entry catalog. Catalog entries and examples are not automatically callable.
 
 ## Export the prompts
 
 ```bash
-e4 adapter-prompt samples.txt --domain-file domain.md --metadata-file metadata.json
+LegoRCA adapter-prompt samples.txt --domain-file domain.md --metadata-file metadata.json
 
-e4 initialization-prompt domain.md --schema schema.json
+LegoRCA initialization-prompt domain.md --schema schema.json
 
-e4 initialization-prompt domain.md --schema schema.json --clean-slate
+LegoRCA initialization-prompt domain.md --schema schema.json --clean-slate
 ```
 
 `schema.json` is the validated adapter's `DatasetSchema.as_dict()` output. Without it, the export marks active compatibility as pending rather than inventing capabilities. `--bank` selects the packaged Bank brief; `--include-domain-priors` adds the separately attributed priors.
@@ -78,7 +78,7 @@ These are review snapshots, not another maintained set of templates. Runtime val
 
 The structured coding-submission revision passed **147 maintained tests in 157.026 seconds**. A fresh wheel installed under a temporary target parsed and loaded an adapter through the fixed factory, checked typed records in both windows, handled `needs_input`, and exercised the CLI from `/tmp` with imports verified outside this checkout. CLI validation was tested with source that would raise if executed; it remained static.
 
-The current adapter [scaffold](../e4/data/resources/adapter_template.py.txt), [response schema](../e4/data/resources/adapter_response.schema.json), and [package workflow](ADAPTER_SUBMISSIONS.md) define the machine contract. The caller uses ordinary Python, not another LLM, to decode, validate configuration and instantiate the adapter. Unknown facts are structured input requests, not free-text clarifications.
+The current adapter [scaffold](../LegoRCA/data/resources/adapter_template.py.txt), [response schema](../LegoRCA/data/resources/adapter_response.schema.json), and [package workflow](ADAPTER_SUBMISSIONS.md) define the machine contract. The caller uses ordinary Python, not another LLM, to decode, validate configuration and instantiate the adapter. Unknown facts are structured input requests, not free-text clarifications.
 
 Latest adapter exports, wheel and source hashes are in `artifacts/structured_adapter_review_20261107/`. Earlier code-first and onboarding validation records remain preserved separately. Other library/runtime prompt exports above are unchanged.
 

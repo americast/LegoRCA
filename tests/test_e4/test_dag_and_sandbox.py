@@ -1,13 +1,13 @@
-"""Unit tests for e4 DAG execution, AST validator, typechecker, and subprocess runner."""
+"""Unit tests for LegoRCA DAG execution, AST validator, typechecker, and subprocess runner."""
 
 import unittest
 
-from e4.dag import DAGValidationError, SerialExecutor, verify_dag
-from e4.registry import OperatorRegistry, OperatorSpec, ParameterSpec, PortSpec
-from e4.sandbox.ast_validator import SecurityValidationError, validate_source
-from e4.sandbox.runner import InProcessRunner, SubprocessRunner
-from e4.sandbox.typechecker import TypeCheckError, check_operator_types
-from e4.sandbox.views import (
+from LegoRCA.dag import DAGValidationError, SerialExecutor, verify_dag
+from LegoRCA.registry import OperatorRegistry, OperatorSpec, ParameterSpec, PortSpec
+from LegoRCA.sandbox.ast_validator import SecurityValidationError, validate_source
+from LegoRCA.sandbox.runner import InProcessRunner, SubprocessRunner
+from LegoRCA.sandbox.typechecker import TypeCheckError, check_operator_types
+from LegoRCA.sandbox.views import (
     Aggregate,
     EntityRef,
     MetricRecord,
@@ -20,7 +20,7 @@ from e4.sandbox.views import (
     make_scored_candidate,
     make_scored_candidates,
 )
-from e4.types import RankedAnswer
+from LegoRCA.types import RankedAnswer
 
 
 class TestDAGAndSandbox(unittest.TestCase):

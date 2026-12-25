@@ -1,4 +1,4 @@
-"""High-level, friendly public API for the E4 Root-Cause Analysis engine."""
+"""High-level, friendly public API for the LegoRCA Root-Cause Analysis engine."""
 
 from __future__ import annotations
 
@@ -156,4 +156,4 @@ def setup(target_dir: Path | str = ".") -> None:
         import json
         sample_path.write_text(json.dumps(mapping_sample, indent=2), encoding="utf-8")
         print(f"Generated sample telemetry mapping: {sample_path}")
-    print("E4 initialized. Use 'get_adapter_generation_prompt()' to generate a custom adapter.")
+    print("LegoRCA initialized. Use 'get_adapter_generation_prompt()' to generate a custom adapter.")

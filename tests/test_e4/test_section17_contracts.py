@@ -5,15 +5,15 @@ from __future__ import annotations
 import json
 import unittest
 
-from e4.dag import DAGValidationError, GROUP_BY_BY_RECORD_TYPE, verify_dag
-from e4.registry import OperatorRegistry, OperatorSpec, ParameterSpec, PortSpec
-from e4.data.record_store import TelemetryRecordStore
-from e4.controller.controller import _to_ranked_answer
-from e4.controller.repair import StaticRepairController
-from e4.prompts.examples import METRIC_ANOMALY_EXAMPLE, typed_api_reference
-from e4.sandbox.runner import BubblewrapRunner, ExecutionError, SubprocessRunner
-from e4.sandbox.typechecker import check_operator_types
-from e4.sandbox.views import (
+from LegoRCA.dag import DAGValidationError, GROUP_BY_BY_RECORD_TYPE, verify_dag
+from LegoRCA.registry import OperatorRegistry, OperatorSpec, ParameterSpec, PortSpec
+from LegoRCA.data.record_store import TelemetryRecordStore
+from LegoRCA.controller.controller import _to_ranked_answer
+from LegoRCA.controller.repair import StaticRepairController
+from LegoRCA.prompts.examples import METRIC_ANOMALY_EXAMPLE, typed_api_reference
+from LegoRCA.sandbox.runner import BubblewrapRunner, ExecutionError, SubprocessRunner
+from LegoRCA.sandbox.typechecker import check_operator_types
+from LegoRCA.sandbox.views import (
     CoverageView,
     TelemetryView,
     WindowView,
@@ -21,7 +21,7 @@ from e4.sandbox.views import (
     make_evidence,
     make_entity_ref,
 )
-from e4.types import (
+from LegoRCA.types import (
     ColumnSchema,
     DatasetSchema,
     EntityRef,

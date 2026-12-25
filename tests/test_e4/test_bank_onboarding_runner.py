@@ -11,9 +11,9 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from e4.controller.library import LibraryManager
-from e4.registry import OperatorRegistry, OperatorSpec
-from e4.types import ColumnSchema, DatasetSchema, TableSchema
+from LegoRCA.controller.library import LibraryManager
+from LegoRCA.registry import OperatorRegistry, OperatorSpec
+from LegoRCA.types import ColumnSchema, DatasetSchema, TableSchema
 from scripts import run_bank_onboarding as runner
 
 
@@ -228,7 +228,7 @@ class BankOnboardingRunnerTests(unittest.TestCase):
                 patch.object(runner, "_load_plan", return_value=(scored_ids, dev_ids, scored_ids)),
                 patch.object(runner, "_client", side_effect=fake_client),
                 patch.object(runner, "_attempt_stage", side_effect=fake_attempt_stage),
-                patch("e4.data.submissions.parse_adapter_submission", return_value=json.loads(ready_response)),
+                patch("LegoRCA.data.submissions.parse_adapter_submission", return_value=json.loads(ready_response)),
                 patch.object(runner, "normalize_dataset_schema", return_value=schema),
                 patch.object(runner, "_ensure_public_caches", return_value={}),
                 patch.object(runner, "_prepare_mode", side_effect=fake_prepare_mode),

@@ -4,17 +4,17 @@ import json
 import tempfile
 import unittest
 
-from e4.bootstrap import (
+from LegoRCA.bootstrap import (
     LibrarySubmissionError,
     apply_library_submission,
     parse_library_submission,
 )
-from e4.controller.library import LibraryManager
-from e4.dag import SerialExecutor, verify_dag
-from e4.onboarding import prepare_library
-from e4.sandbox.runner import SubprocessRunner
-from e4.sandbox.views import TelemetryView
-from e4.types import ColumnSchema, DatasetSchema, EntityRef, MetricRecord, ScoredCandidates, TableSchema, Window
+from LegoRCA.controller.library import LibraryManager
+from LegoRCA.dag import SerialExecutor, verify_dag
+from LegoRCA.onboarding import prepare_library
+from LegoRCA.sandbox.runner import SubprocessRunner
+from LegoRCA.sandbox.views import TelemetryView
+from LegoRCA.types import ColumnSchema, DatasetSchema, EntityRef, MetricRecord, ScoredCandidates, TableSchema, Window
 
 
 SCHEMA = DatasetSchema((

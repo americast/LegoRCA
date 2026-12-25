@@ -7,20 +7,20 @@ import copy
 import json
 from pathlib import Path
 
-from e4.controller.library import LibraryManager
-from e4.controller.controller import _to_ranked_answer
-from e4.dag import SerialExecutor, verify_dag
-from e4.registry import OperatorRegistry
-from e4.starters.paper import (
+from LegoRCA.controller.library import LibraryManager
+from LegoRCA.controller.controller import _to_ranked_answer
+from LegoRCA.dag import SerialExecutor, verify_dag
+from LegoRCA.registry import OperatorRegistry
+from LegoRCA.starters.paper import (
     build_paper_registry,
     get_paper_playbooks,
     paper_availability,
     paper_catalog,
     paper_reference_examples,
 )
-from e4.starters.statistics import permutation_test, welch_mean_test
-from e4.sandbox.views import TelemetryView
-from e4.types import (
+from LegoRCA.starters.statistics import permutation_test, welch_mean_test
+from LegoRCA.sandbox.views import TelemetryView
+from LegoRCA.types import (
     Candidate,
     CandidateSet,
     ColumnSchema,

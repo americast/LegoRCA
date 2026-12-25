@@ -4,7 +4,7 @@ import json
 import sys
 import unittest
 
-from e4.data import (
+from LegoRCA.data import (
     AdapterInputRequired,
     AdapterSubmissionError,
     adapter_code_template,
@@ -13,7 +13,7 @@ from e4.data import (
     parse_adapter_submission,
     validate_adapter_config,
 )
-from e4.data.adapter import BaseDatasetAdapter, check_adapter_conformance
+from LegoRCA.data.adapter import BaseDatasetAdapter, check_adapter_conformance
 
 
 CONFIG_SCHEMA = {
@@ -36,8 +36,8 @@ VALID_SOURCE = '''from __future__ import annotations
 
 from collections.abc import Iterator, Mapping
 
-from e4.data.adapter import BaseDatasetAdapter
-from e4.types import ColumnSchema, DatasetSchema, EntityRef, MetricRecord, TableSchema, TelemetryRecord, Window
+from LegoRCA.data.adapter import BaseDatasetAdapter
+from LegoRCA.types import ColumnSchema, DatasetSchema, EntityRef, MetricRecord, TableSchema, TelemetryRecord, Window
 
 
 class DatasetAdapter(BaseDatasetAdapter):
@@ -198,8 +198,8 @@ class AdapterSubmissionTests(unittest.TestCase):
     def test_factory_import_and_conformance_failures_have_stages_and_clean_modules(self) -> None:
         before = {name for name in sys.modules if name.startswith("_e4_submitted_adapter_")}
         missing_import = VALID_SOURCE.replace(
-            "from e4.data.adapter import BaseDatasetAdapter",
-            "from e4.data.adapter import BaseDatasetAdapter\nimport e4_missing_submission_dependency",
+            "from LegoRCA.data.adapter import BaseDatasetAdapter",
+            "from LegoRCA.data.adapter import BaseDatasetAdapter\nimport e4_missing_submission_dependency",
         )
         with self.assertRaises(AdapterSubmissionError) as caught:
             load_adapter_submission(_ready(missing_import), CONFIG)

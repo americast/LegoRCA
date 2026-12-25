@@ -1,4 +1,4 @@
-"""E4: Portable, Extensible, and Reusable Root-Cause Analysis Framework."""
+"""LegoRCA: Portable, Extensible, and Reusable Root-Cause Analysis Framework."""
 
 from .data.adapter import (
     AdapterConformanceError,

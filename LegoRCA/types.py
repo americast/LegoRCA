@@ -1,4 +1,4 @@
-"""Canonical typed records, schemas, and runtime contracts for E4."""
+"""Canonical typed records, schemas, and runtime contracts for LegoRCA."""
 
 from __future__ import annotations
 

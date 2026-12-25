@@ -2,7 +2,7 @@
 
 The coding model fills a supplied Python template and returns one strict JSON object. Ordinary Python in the package parses, validates and loads it; no orchestrating LLM is required.
 
-The authoritative resources are the [response schema](../e4/data/resources/adapter_response.schema.json), [Python scaffold](../e4/data/resources/adapter_template.py.txt) and [adapter prompt](../e4/prompts/resources/adapter_system.md).
+The authoritative resources are the [response schema](../LegoRCA/data/resources/adapter_response.schema.json), [Python scaffold](../LegoRCA/data/resources/adapter_template.py.txt) and [adapter prompt](../LegoRCA/prompts/resources/adapter_system.md).
 
 ## Response forms
 
@@ -46,7 +46,7 @@ The model completes the method bodies and may add needed imports/helpers. Unfill
 ```python
 import json
 from pathlib import Path
-from e4 import parse_adapter_submission, load_adapter_submission
+from LegoRCA import parse_adapter_submission, load_adapter_submission
 
 response = Path("adapter_response.json").read_text()
 submission = parse_adapter_submission(response)
@@ -69,10 +69,10 @@ else:
 ## CLI
 
 ```bash
-e4 adapter-template > adapter_template.py
-e4 adapter-prompt samples.txt --domain-file domain.md --metadata-file metadata.json
+LegoRCA adapter-template > adapter_template.py
+LegoRCA adapter-prompt samples.txt --domain-file domain.md --metadata-file metadata.json
 
-e4 adapter-validate adapter_response.json --config adapter_config.json
+LegoRCA adapter-validate adapter_response.json --config adapter_config.json
 ```
 
 `adapter-validate` never executes submitted code. It emits machine-readable `ready`, `needs_input`, or error results; invalid submissions exit nonzero. Only an explicit loader call executes the trusted adapter source. The prompt also includes runtime-derived constructor signatures for the canonical return types.

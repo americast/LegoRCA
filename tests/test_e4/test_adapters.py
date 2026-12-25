@@ -5,8 +5,8 @@ from pathlib import Path
 
 from adapters.bank_adapter import BankAdapter
 from adapters.demo_adapter import DemoServiceAdapter
-from e4.data.adapter import check_adapter_conformance
-from e4.types import EntityRef, MetricRecord, Window
+from LegoRCA.data.adapter import check_adapter_conformance
+from LegoRCA.types import EntityRef, MetricRecord, Window
 
 
 class TestAdapters(unittest.TestCase):

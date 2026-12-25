@@ -2,17 +2,17 @@ from __future__ import annotations
 
 import unittest
 
-from e4.controller.controller import _select_available_playbook
-from e4.controller.library import Playbook
-from e4.onboarding import (
+from LegoRCA.controller.controller import _select_available_playbook
+from LegoRCA.controller.library import Playbook
+from LegoRCA.onboarding import (
     normalize_dataset_schema,
     paper_availability,
     paper_catalog,
     paper_reference_examples,
     prepare_library,
 )
-from e4.prompts.templates import format_compose_prompt, format_evolve_prompt, format_serve_prompt
-from e4.registry import OperatorSpec, PortSpec
+from LegoRCA.prompts.templates import format_compose_prompt, format_evolve_prompt, format_serve_prompt
+from LegoRCA.registry import OperatorSpec, PortSpec
 
 
 class OnboardingPromptIntegrationTests(unittest.TestCase):

@@ -9,8 +9,8 @@ from pathlib import Path
 
 from adapters.bank_adapter import BankAdapter
 from adapters.bank_library import bank_metric_aggregate_impl, bank_metrics_contrast_impl
-from e4.data.record_store import TelemetryRecordStore
-from e4.sandbox.views import TelemetryView, metric_points
+from LegoRCA.data.record_store import TelemetryRecordStore
+from LegoRCA.sandbox.views import TelemetryView, metric_points
 
 
 class TestSection17Bank(unittest.TestCase):

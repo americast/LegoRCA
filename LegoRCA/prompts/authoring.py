@@ -2,23 +2,23 @@
 
 from __future__ import annotations
 
-from e4.controller.schemas import REQUIRED_SPEC_FIELDS, VALID_OUTPUT_TYPES
-from e4.prompts.examples import (
+from LegoRCA.controller.schemas import REQUIRED_SPEC_FIELDS, VALID_OUTPUT_TYPES
+from LegoRCA.prompts.examples import (
     LOG_ANALYSIS_EXAMPLE,
     METRIC_ANOMALY_EXAMPLE,
     SCORED_CANDIDATE_EXAMPLE,
     typed_api_reference,
 )
-from e4.sandbox.ast_validator import (
+from LegoRCA.sandbox.ast_validator import (
     ALLOWED_MODULES,
     ANNOTATION_ONLY_NAMES,
     MAX_SOURCE_BYTES,
 )
-from e4.sandbox.typechecker import PROFILE
+from LegoRCA.sandbox.typechecker import PROFILE
 
 
 def authoring_contract_reference() -> str:
-    """Render the shared authoring rules and examples from installed E4 code."""
+    """Render the shared authoring rules and examples from installed LegoRCA code."""
     modules = ", ".join(sorted(ALLOWED_MODULES))
     # `Any` is admitted by name analysis because generated stubs need it, but
     # strict Mypy rejects it in authored expressions/annotations.
@@ -27,7 +27,7 @@ def authoring_contract_reference() -> str:
     output_types = ", ".join(sorted(VALID_OUTPUT_TYPES))
     return "\n\n".join(
         (
-            "E4 typed operator authoring contract (shared by initialization and evolution)",
+            "LegoRCA typed operator authoring contract (shared by initialization and evolution)",
             f"Authoring profile: `{PROFILE}`. Proposal metadata must include: {fields}. "
             f"The declared output_type must be one of: {output_types}. "
             f"Source is limited to {MAX_SOURCE_BYTES} UTF-8 bytes.",
@@ -42,7 +42,7 @@ def operator(inputs: Inputs, params: Params, runtime: Runtime) -> Output:
 entry point, make it asynchronous, or replace it with a local helper. Additional
 ordinary local functions are allowed when useful. `Inputs`, `Params`, `Runtime`,
 `Output`, and the profile's other annotation names are supplied by the type-check
-profile; do not import `typing` or `e4`. Use the annotation names only to type
+profile; do not import `typing` or `LegoRCA`. Use the annotation names only to type
 code. Construct values through the `make_*` helpers rather than constructing view
 classes. The available annotation names are: """ + aliases + ".",
             f"Source imports are limited to these runtime modules: {modules}. "

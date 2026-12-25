@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "E4 adapter submission response",
+  "title": "LegoRCA adapter submission response",
   "description": "Offline structured response contract for a trusted adapter source module.",
   "oneOf": [
     {

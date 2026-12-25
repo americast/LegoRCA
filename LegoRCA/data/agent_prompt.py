@@ -16,7 +16,7 @@ def get_adapter_generation_prompt(
 ) -> str:
     """Build the strict JSON adapter-submission prompt from packaged resources."""
     from .submissions import adapter_code_template, adapter_submission_schema
-    from e4.types import (
+    from LegoRCA.types import (
         ColumnSchema,
         DatasetSchema,
         EntityRef,
@@ -28,7 +28,7 @@ def get_adapter_generation_prompt(
     )
 
     template = (
-        resources.files("e4.prompts")
+        resources.files("LegoRCA.prompts")
         .joinpath("resources", "adapter_system.md")
         .read_text(encoding="utf-8")
     )

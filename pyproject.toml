@@ -3,7 +3,7 @@ requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "e4"
+name = "LegoRCA"
 version = "0.2.0"
 description = "A portable, extensible, typed Root-Cause Analysis (RCA) engine"
 readme = "README.md"
@@ -20,16 +20,16 @@ dependencies = [
 ]
 
 [project.scripts]
-e4 = "e4.cli:main"
+LegoRCA = "LegoRCA.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["e4", "e4.*", "adapters", "adapters.*", "benchmarks", "benchmarks.*"]
+include = ["LegoRCA", "LegoRCA.*", "adapters", "adapters.*", "benchmarks", "benchmarks.*"]
 exclude = ["e4core*", "e4infra*", "e4baseline*"]
 
 [tool.setuptools.package-data]
-"e4.data" = ["resources/*.json", "resources/*.txt"]
-"e4.prompts" = ["resources/*.md"]
-"e4.starters" = ["resources/*.json"]
+"LegoRCA.data" = ["resources/*.json", "resources/*.txt"]
+"LegoRCA.prompts" = ["resources/*.md"]
+"LegoRCA.starters" = ["resources/*.json"]
 
 [tool.ruff]
 line-length = 100

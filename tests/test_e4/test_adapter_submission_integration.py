@@ -7,16 +7,16 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from e4.data.adapter import AdapterConformanceError, BaseDatasetAdapter, check_adapter_conformance
-from e4.data.folder import FolderTelemetrySource
-from e4.data.submissions import (
+from LegoRCA.data.adapter import AdapterConformanceError, BaseDatasetAdapter, check_adapter_conformance
+from LegoRCA.data.folder import FolderTelemetrySource
+from LegoRCA.data.submissions import (
     AdapterInputRequired,
     AdapterSubmissionError,
     load_adapter_submission,
     parse_adapter_submission,
     validate_adapter_config,
 )
-from e4.types import ColumnSchema, DatasetSchema, EntityRef, LogRecord, MetricRecord, TableSchema, Window
+from LegoRCA.types import ColumnSchema, DatasetSchema, EntityRef, LogRecord, MetricRecord, TableSchema, Window
 
 
 class _WindowContractAdapter(BaseDatasetAdapter):
@@ -138,8 +138,8 @@ import csv
 from collections.abc import Iterator, Mapping
 from pathlib import Path
 
-from e4.data.adapter import BaseDatasetAdapter
-from e4.types import ColumnSchema, DatasetSchema, EntityRef, MetricRecord, TableSchema, TelemetryRecord, Window
+from LegoRCA.data.adapter import BaseDatasetAdapter
+from LegoRCA.types import ColumnSchema, DatasetSchema, EntityRef, MetricRecord, TableSchema, TelemetryRecord, Window
 
 Path({str(marker_path)!r}).write_text("executed", encoding="utf-8")
 

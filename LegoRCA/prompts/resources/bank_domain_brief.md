@@ -2,7 +2,7 @@
 
 ## Provenance and scope
 
-This brief is the essentials-only Bank prompt variant. It contains task and public adapter/schema facts only; it does not contain scored component labels, incident identifiers, failed-case details, or answer hints. Table names and source headers below describe the current E4 Bank adapter contract. Confirm the public input schema supplied at generation time before using columns: table availability and population can vary by run.
+This brief is the essentials-only Bank prompt variant. It contains task and public adapter/schema facts only; it does not contain scored component labels, incident identifiers, failed-case details, or answer hints. Table names and source headers below describe the current LegoRCA Bank adapter contract. Confirm the public input schema supplied at generation time before using columns: table availability and population can vary by run.
 
 The requested diagnosis is a **top-three ranking of task-defined rankable components** for an alert, using its reference and alert windows. Preserve the actual observed adapter entity role and identity; do not assume every component ID has a particular role label. This existing task contract ranks components only. It does not define component-plus-time localization or cyber-style time intervals. Return only identities supported by declared evidence and use the supported abstention behavior when attribution is unsupported; do not fabricate a link.
 

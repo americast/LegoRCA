@@ -5,17 +5,17 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from e4 import (
+from LegoRCA import (
     BaseDatasetAdapter,
     BudgetStopPolicy,
     DiagnosisEngine,
     FolderTelemetrySource,
     setup,
 )
-from e4.controller.library import LibraryManager, Playbook
-from e4.registry import OperatorRegistry, OperatorSpec, PortSpec
-from e4.sandbox.runner import InProcessRunner
-from e4.types import RankedAnswer
+from LegoRCA.controller.library import LibraryManager, Playbook
+from LegoRCA.registry import OperatorRegistry, OperatorSpec, PortSpec
+from LegoRCA.sandbox.runner import InProcessRunner
+from LegoRCA.types import RankedAnswer
 
 
 class TestEngine(unittest.TestCase):

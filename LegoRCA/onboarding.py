@@ -99,7 +99,7 @@ def paper_catalog() -> dict[str, Any]:
     """Return the complete shipped paper catalog, independent of schema availability."""
     catalog = _paper_module().paper_catalog()
     if not isinstance(catalog, Mapping):
-        raise TypeError("e4.starters.paper.paper_catalog() must return a mapping")
+        raise TypeError("LegoRCA.starters.paper.paper_catalog() must return a mapping")
     return dict(catalog)
 
 
@@ -108,7 +108,7 @@ def paper_availability(schema: DatasetSchema | Mapping[str, Any] | None) -> dict
     normalized = normalize_dataset_schema(schema)
     result = _paper_module().paper_availability(normalized)
     if not isinstance(result, Mapping):
-        raise TypeError("e4.starters.paper.paper_availability() must return a mapping")
+        raise TypeError("LegoRCA.starters.paper.paper_availability() must return a mapping")
     return dict(result)
 
 

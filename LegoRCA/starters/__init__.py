@@ -1,4 +1,4 @@
-"""Deterministic default starter libraries shipped with the E4 package."""
+"""Deterministic default starter libraries shipped with the LegoRCA package."""
 
 from .paper import (
     build_paper_registry,

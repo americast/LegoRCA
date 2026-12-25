@@ -9,11 +9,11 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from e4.cli import main
-from e4.data.agent_prompt import get_adapter_generation_prompt
-from e4.data.submissions import adapter_code_template, adapter_submission_schema
-from e4.prompts import load_initialization_resource, render_initialization_prompt
-from e4.prompts.templates import (
+from LegoRCA.cli import main
+from LegoRCA.data.agent_prompt import get_adapter_generation_prompt
+from LegoRCA.data.submissions import adapter_code_template, adapter_submission_schema
+from LegoRCA.prompts import load_initialization_resource, render_initialization_prompt
+from LegoRCA.prompts.templates import (
     format_compose_prompt,
     format_evolve_prompt,
     format_repair_prompt,
@@ -126,7 +126,7 @@ class InitializationPromptTests(unittest.TestCase):
                 target.write("Diagnose host latency failures.")
             with open(metadata, "w", encoding="utf-8") as target:
                 target.write("host is the documented identity field.")
-            with patch.object(sys, "argv", ["e4", "adapter-prompt", sample, "--domain-file", brief, "--metadata-file", metadata]):
+            with patch.object(sys, "argv", ["LegoRCA", "adapter-prompt", sample, "--domain-file", brief, "--metadata-file", metadata]):
                 output = io.StringIO()
                 with contextlib.redirect_stdout(output):
                     main()
@@ -143,7 +143,7 @@ class InitializationPromptTests(unittest.TestCase):
             with open(schema, "w", encoding="utf-8") as target:
                 json.dump({"tables": [], "description": "public schema"}, target)
             for args, expected in (([], "PRE-RUN BOOTSTRAP"), (["--clean-slate"], "CLEAN-SLATE GENERATION")):
-                with patch.object(sys, "argv", ["e4", "initialization-prompt", brief, "--schema", schema, *args]):
+                with patch.object(sys, "argv", ["LegoRCA", "initialization-prompt", brief, "--schema", schema, *args]):
                     output = io.StringIO()
                     with contextlib.redirect_stdout(output):
                         main()

@@ -5,9 +5,9 @@ from __future__ import annotations
 import json
 import unittest
 
-from e4.controller.repair import StaticRepairController
-from e4.prompts.examples import METRIC_ANOMALY_EXAMPLE
-from e4.types import ColumnSchema, DatasetSchema, TableSchema
+from LegoRCA.controller.repair import StaticRepairController
+from LegoRCA.prompts.examples import METRIC_ANOMALY_EXAMPLE
+from LegoRCA.types import ColumnSchema, DatasetSchema, TableSchema
 
 
 def _dataset_schema() -> DatasetSchema:

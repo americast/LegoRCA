@@ -6,11 +6,11 @@ from pathlib import Path
 
 from adapters.bank_adapter import BankAdapter
 from adapters.bank_library import build_bank_registry, get_bank_seed_playbook
-from e4.controller.controller import DiagnosisController
-from e4.controller.library import LibraryManager, Playbook
-from e4.oracle import AcceptanceOracle, BudgetStopPolicy, Decision, DiagnosticContext
-from e4.sandbox.runner import SubprocessRunner
-from e4.types import DiagnosticResult, EntityRef, RankedAnswer
+from LegoRCA.controller.controller import DiagnosisController
+from LegoRCA.controller.library import LibraryManager, Playbook
+from LegoRCA.oracle import AcceptanceOracle, BudgetStopPolicy, Decision, DiagnosticContext
+from LegoRCA.sandbox.runner import SubprocessRunner
+from LegoRCA.types import DiagnosticResult, EntityRef, RankedAnswer
 
 
 class MockThreeStageOracle(AcceptanceOracle):

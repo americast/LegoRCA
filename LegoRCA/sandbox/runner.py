@@ -79,7 +79,7 @@ class SubprocessRunner:
 
         raw_payload = json.dumps(payload)
 
-        cmd = [sys.executable, "-m", "e4.sandbox.worker"]
+        cmd = [sys.executable, "-m", "LegoRCA.sandbox.worker"]
         env = {
             "PATH": os.environ.get("PATH", os.defpath),
             "LANG": "C.UTF-8",
@@ -181,7 +181,7 @@ class BubblewrapRunner:
             "--die-with-parent",
             sys.executable,
             "-m",
-            "e4.sandbox.worker",
+            "LegoRCA.sandbox.worker",
         ]
         env = {
             "PATH": os.environ.get("PATH", os.defpath),

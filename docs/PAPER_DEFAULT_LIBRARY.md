@@ -2,7 +2,7 @@
 
 The package now has native implementations for six reconstructed paper operator families, three backend playbooks, and one dependency playbook that additionally needs span telemetry. This is a partial implementation of the reported starter inventory, not all 19 operators and 11 playbooks.
 
-The [paper, §4.1, §5 and Table 2](https://arxiv.org/pdf/2610.08622) supplies the family descriptions and reported counts. It does not publish a complete original source/contract/playbook artifact. Names, exact formulas, parameter defaults and DAGs in this package are reconstructions. The complete reconstructed inventory and explicit gaps are in [paper_catalog.json](../e4/starters/resources/paper_catalog.json).
+The [paper, §4.1, §5 and Table 2](https://arxiv.org/pdf/2610.08622) supplies the family descriptions and reported counts. It does not publish a complete original source/contract/playbook artifact. Names, exact formulas, parameter defaults and DAGs in this package are reconstructions. The complete reconstructed inventory and explicit gaps are in [paper_catalog.json](../LegoRCA/starters/resources/paper_catalog.json).
 
 ## Runnable operators
 
@@ -15,7 +15,7 @@ The [paper, §4.1, §5 and Table 2](https://arxiv.org/pdf/2610.08622) supplies t
 | `paper.scores.dependency_adjust` | Reduce a caller's score when an observed same-trace parent/child edge and eligible callee anomaly support the adjustment. Missing or ambiguous links do not create edges. |
 | `paper.answers.weighted_consensus` | Combine supported normalized scores, deduplicate repeated scorer inputs, aggregate within families and preserve independent-family corroboration and original evidence. |
 
-Code: [paper.py](../e4/starters/paper.py), with the statistical routines in [statistics.py](../e4/starters/statistics.py). Source selectors and thresholds are declared parameters; playbooks bind actual adapter table names. Native implementations stream the canonical record store rather than repeatedly fetching bounded raw pages. They do not import the legacy controller or Bank-specific preparation code.
+Code: [paper.py](../LegoRCA/starters/paper.py), with the statistical routines in [statistics.py](../LegoRCA/starters/statistics.py). Source selectors and thresholds are declared parameters; playbooks bind actual adapter table names. Native implementations stream the canonical record store rather than repeatedly fetching bounded raw pages. They do not import the legacy controller or Bank-specific preparation code.
 
 The default books are `backend_mean_shift`, `backend_location_shift` and `backend_tail_degradation`. `dependency_adjusted_backend_consensus` is available with compatible span records; its adjustment remains conditional on observing usable parent links at runtime.
 
@@ -30,7 +30,7 @@ The statistical reconstruction assumes fixed-width blocks are suitable independe
 ## Package API
 
 ```python
-from e4 import prepare_library, paper_catalog, paper_availability
+from LegoRCA import prepare_library, paper_catalog, paper_availability
 
 library = prepare_library(adapter.get_schema(), mode="paper")
 library.save_to_dir("prepared_library")

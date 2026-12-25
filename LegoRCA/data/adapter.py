@@ -37,7 +37,7 @@ class TelemetrySource(Protocol):
 
 
 class BaseDatasetAdapter(ABC):
-    """Base class for dataset adapters adapting incident data to E4."""
+    """Base class for dataset adapters adapting incident data to LegoRCA."""
 
     @abstractmethod
     def get_schema(self) -> DatasetSchema:

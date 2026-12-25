@@ -10,9 +10,9 @@ import time
 import builtins
 from typing import Any, Mapping
 
-from e4.sandbox.ast_validator import ALLOWED_MODULES, SAFE_BUILTINS, validate_source
-from e4.types import RankedAnswer
-from e4.sandbox.views import (
+from LegoRCA.sandbox.ast_validator import ALLOWED_MODULES, SAFE_BUILTINS, validate_source
+from LegoRCA.types import RankedAnswer
+from LegoRCA.sandbox.views import (
     Aggregate,
     AggregateGroupView,
     AggregateRow,

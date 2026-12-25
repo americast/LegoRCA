@@ -18,10 +18,10 @@ from adapters.bank_library import (
     get_bank_contrast_playbook,
     get_bank_seed_playbook,
 )
-from e4.controller.library import LibraryManager, Playbook
-from e4.engine import DiagnosisEngine
-from e4.oracle import GroundTruthOracle
-from e4.sandbox.runner import DEFAULT_TIMEOUT_SECONDS, SubprocessRunner
+from LegoRCA.controller.library import LibraryManager, Playbook
+from LegoRCA.engine import DiagnosisEngine
+from LegoRCA.oracle import GroundTruthOracle
+from LegoRCA.sandbox.runner import DEFAULT_TIMEOUT_SECONDS, SubprocessRunner
 
 
 def load_pinned_inference_config() -> dict[str, Any]:
@@ -465,7 +465,7 @@ def classify_case_error(exc: BaseException, client: Any, before_calls: int) -> s
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run E4 OpenRCA Bank benchmark evaluation")
+    parser = argparse.ArgumentParser(description="Run LegoRCA OpenRCA Bank benchmark evaluation")
     parser.add_argument("--cases-dir", default="data/prepared/bank/public/cases", help="Path to prepared cases")
     parser.add_argument("--split", choices=["scored", "dev"], default="scored", help="Benchmark split")
     parser.add_argument("--model-url", default="http://127.0.0.1:19250", help="llama-server endpoint URL")

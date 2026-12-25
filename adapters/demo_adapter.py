@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from typing import Any, Iterator, Sequence
 
-from e4.data.adapter import BaseDatasetAdapter
-from e4.types import (
+from LegoRCA.data.adapter import BaseDatasetAdapter
+from LegoRCA.types import (
     ColumnSchema,
     DatasetSchema,
     EntityRef,
@@ -18,7 +18,7 @@ from e4.types import (
 
 
 class DemoServiceAdapter(BaseDatasetAdapter):
-    """Proves E4 portability on an independent, OpenTelemetry-shaped telemetry stream."""
+    """Proves LegoRCA portability on an independent, OpenTelemetry-shaped telemetry stream."""
 
     def __init__(
         self,

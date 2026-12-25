@@ -17,22 +17,22 @@ from adapters.bank_library import (
     weighted_consensus_impl,
 )
 from benchmarks.bank_benchmark import LocalLlamaClient, load_ground_truth, load_pinned_inference_config
-from e4.controller.controller import DiagnosisController, _to_ranked_answer
-from e4.controller.library import LibraryManager, Playbook
-from e4.controller.repair import StaticRepairController
-from e4.controller.schemas import validate_operator_proposal, validate_proposal_bundle
-from e4.dag import DAGValidationError, SerialExecutor, verify_dag
-from e4.data.adapter import BaseDatasetAdapter
-from e4.data.folder import FolderTelemetrySource
-from e4.engine import DiagnosisEngine
-from e4.oracle import AcceptanceOracle, BudgetStopPolicy, Decision, DiagnosticContext, GroundTruthOracle
-from e4.prompts.examples import METRIC_ANOMALY_EXAMPLE
-from e4.prompts.templates import format_evolve_prompt
-from e4.registry import OperatorRegistry, OperatorSpec, ParameterSpec, PortSpec
-from e4.sandbox.ast_validator import SecurityValidationError, validate_source
-from e4.sandbox.runner import BubblewrapRunner, ExecutionError, InProcessRunner, SubprocessRunner
-from e4.sandbox.typechecker import TypeCheckError, check_operator_types
-from e4.sandbox.views import (
+from LegoRCA.controller.controller import DiagnosisController, _to_ranked_answer
+from LegoRCA.controller.library import LibraryManager, Playbook
+from LegoRCA.controller.repair import StaticRepairController
+from LegoRCA.controller.schemas import validate_operator_proposal, validate_proposal_bundle
+from LegoRCA.dag import DAGValidationError, SerialExecutor, verify_dag
+from LegoRCA.data.adapter import BaseDatasetAdapter
+from LegoRCA.data.folder import FolderTelemetrySource
+from LegoRCA.engine import DiagnosisEngine
+from LegoRCA.oracle import AcceptanceOracle, BudgetStopPolicy, Decision, DiagnosticContext, GroundTruthOracle
+from LegoRCA.prompts.examples import METRIC_ANOMALY_EXAMPLE
+from LegoRCA.prompts.templates import format_evolve_prompt
+from LegoRCA.registry import OperatorRegistry, OperatorSpec, ParameterSpec, PortSpec
+from LegoRCA.sandbox.ast_validator import SecurityValidationError, validate_source
+from LegoRCA.sandbox.runner import BubblewrapRunner, ExecutionError, InProcessRunner, SubprocessRunner
+from LegoRCA.sandbox.typechecker import TypeCheckError, check_operator_types
+from LegoRCA.sandbox.views import (
     Candidate,
     CandidateSet,
     CoverageView,
@@ -48,7 +48,7 @@ from e4.sandbox.views import (
     make_evidence,
     metric_points,
 )
-from e4.types import Evidence, RankedAnswer
+from LegoRCA.types import Evidence, RankedAnswer
 
 
 class FixedOracle(AcceptanceOracle):
@@ -67,7 +67,7 @@ class MockTelemetry(BaseDatasetAdapter):
         self._entities = list(entities or [EntityRef("service", "target_a"), EntityRef("service", "entity_b")])
 
     def get_schema(self):
-        from e4.types import ColumnSchema, DatasetSchema, TableSchema
+        from LegoRCA.types import ColumnSchema, DatasetSchema, TableSchema
         return DatasetSchema(
             tables=(TableSchema("metrics.csv", "metric", (ColumnSchema("val", "number"), ColumnSchema("cmdb_id", "string"))),)
         )

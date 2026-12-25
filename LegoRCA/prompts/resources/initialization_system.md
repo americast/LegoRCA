@@ -1,11 +1,11 @@
-# Shared E4 initialization instructions
+# Shared LegoRCA initialization instructions
 
 Prepare a reusable diagnosis library for the supplied natural-language task and validated public adapter schema. The mode-specific prompt tells you whether the shipped paper library is callable or examples only.
 
-## E4 architecture
+## LegoRCA architecture
 
 - **Adapter development** is trusted integration code. It reads declared domain files or services and maps them to the four-method typed acquisition contract. It may use ordinary file and package APIs as needed. Do not apply authored-operator sandbox restrictions to adapter code.
-- **Operators** are sandboxed typed analyses over the declared E4 telemetry inputs. They may implement new source analysis directly; they are not limited to combining existing high-level operators. Follow the installed shared typed authoring reference and current evolved operator metadata.
+- **Operators** are sandboxed typed analyses over the declared LegoRCA telemetry inputs. They may implement new source analysis directly; they are not limited to combining existing high-level operators. Follow the installed shared typed authoring reference and current evolved operator metadata.
 - **Playbooks** are verified DAGs that connect registered operators and return a supported ranked answer. Existing playbook DAGs and signatures are the authority for legal nodes, bindings, and parameter choices.
 
 Keep active registered capabilities distinct from reference examples. An example shown to explain an interface is not callable unless the active inventory explicitly includes it. Do not infer unsupported fields, links, physical units, success outcomes, or output dimensions. Keep missingness and coverage visible, preserve observed entity identities and source references, and abstain where evidence does not support attribution.
@@ -22,7 +22,7 @@ Do not use external tools, execute generated source, access undeclared data, or 
 
 ## Current proposal and playbook JSON shapes
 
-The source-addition bundle reuses the current E4 validator fields. Replace every angle-bracket placeholder with a schema-backed value and complete the Python implementation. Operator source is the primary deliverable; JSON carries registration metadata and DAG bindings. The input name `data` is consistent across the port, requirements, and playbook binding; the example operator reads the exact `source_table` bound in its DAG. `source_columns` maps exact declared raw table names to lists of exact raw columns; use `{}` if no raw-column requirement applies.
+The source-addition bundle reuses the current LegoRCA validator fields. Replace every angle-bracket placeholder with a schema-backed value and complete the Python implementation. Operator source is the primary deliverable; JSON carries registration metadata and DAG bindings. The input name `data` is consistent across the port, requirements, and playbook binding; the example operator reads the exact `source_table` bound in its DAG. `source_columns` maps exact declared raw table names to lists of exact raw columns; use `{}` if no raw-column requirement applies.
 
 ```json
 {

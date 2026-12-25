@@ -25,7 +25,7 @@ def load_initialization_resource(name: str) -> str:
     """Read a bundled, human-reviewable prompt resource by its fixed filename."""
     if name not in _RESOURCE_NAMES:
         raise ValueError(f"Unknown initialization prompt resource: {name!r}")
-    return resources.files("e4.prompts").joinpath("resources", name).read_text(encoding="utf-8")
+    return resources.files("LegoRCA.prompts").joinpath("resources", name).read_text(encoding="utf-8")
 
 
 def _json_text(value: Any) -> str:
@@ -127,7 +127,7 @@ def _paper_context(schema: Any, mode: str) -> tuple[Any, Any, Any]:
     """Load deterministic active inventory and reference-only samples on demand."""
     # Deliberately lazy: importing paper implementations can import the numerical
     # runtime. Prompt export without a schema must not initialize that catalog.
-    from e4.onboarding import paper_availability, paper_reference_examples, prepare_library
+    from LegoRCA.onboarding import paper_availability, paper_reference_examples, prepare_library
 
     references = paper_reference_examples()
     if schema is None:
@@ -141,7 +141,7 @@ def _paper_context(schema: Any, mode: str) -> tuple[Any, Any, Any]:
         return pending, pending, references
 
     normalized_schema = schema
-    from e4.onboarding import normalize_dataset_schema
+    from LegoRCA.onboarding import normalize_dataset_schema
 
     normalized_schema = normalize_dataset_schema(schema)
     library = prepare_library(normalized_schema, mode=mode)
@@ -209,7 +209,7 @@ def render_initialization_prompt(
         else "Shipped compatible paper library remains active; prompt proposes additions only."
     )
     return (
-        "# E4 Initialization Prompt Review Export\n\n"
+        "# LegoRCA Initialization Prompt Review Export\n\n"
         "This is a deterministic prompt-only export. No model is called and no library is generated.\n\n"
         f"Stage: **{label}**\n\nMode: `{mode}` — {inventory_note}\n\n"
         f"Domain variant: **{domain_variant}**\n\n"

@@ -3,20 +3,20 @@ from __future__ import annotations
 import unittest
 from dataclasses import fields
 
-from e4.controller.controller import _to_ranked_answer
-from e4.controller.schemas import REQUIRED_SPEC_FIELDS, validate_operator_proposal
-from e4.prompts.authoring import authoring_contract_reference
-from e4.prompts.examples import (
+from LegoRCA.controller.controller import _to_ranked_answer
+from LegoRCA.controller.schemas import REQUIRED_SPEC_FIELDS, validate_operator_proposal
+from LegoRCA.prompts.authoring import authoring_contract_reference
+from LegoRCA.prompts.examples import (
     LOG_ANALYSIS_EXAMPLE,
     METRIC_ANOMALY_EXAMPLE,
     SCORED_CANDIDATE_EXAMPLE,
     typed_api_reference,
 )
-from e4.registry import OperatorSpec, PortSpec
-from e4.sandbox.ast_validator import SecurityValidationError, validate_source
-from e4.sandbox.runner import ExecutionError, InProcessRunner, SubprocessRunner
-from e4.sandbox.typechecker import check_operator_types
-from e4.sandbox.views import (
+from LegoRCA.registry import OperatorSpec, PortSpec
+from LegoRCA.sandbox.ast_validator import SecurityValidationError, validate_source
+from LegoRCA.sandbox.runner import ExecutionError, InProcessRunner, SubprocessRunner
+from LegoRCA.sandbox.typechecker import check_operator_types
+from LegoRCA.sandbox.views import (
     AggregateView,
     AggregateGroupView,
     CoverageView,
@@ -31,7 +31,7 @@ from e4.sandbox.views import (
     WindowView,
     aggregate_view,
 )
-from e4.types import (
+from LegoRCA.types import (
     Aggregate,
     AggregateRow,
     Evidence,

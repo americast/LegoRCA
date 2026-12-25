@@ -9,7 +9,7 @@ import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from unittest.mock import patch
 
-from e4.clients import ModelClientError, OllamaClient, OpenAIClient
+from LegoRCA.clients import ModelClientError, OllamaClient, OpenAIClient
 
 
 def _openai_response(text: str, *, status: str = "completed", output: list[dict] | None = None) -> dict:
@@ -205,13 +205,13 @@ class ProviderClientTests(unittest.TestCase):
         self.assertEqual(not_found.exception.stage, "http")
 
     def test_transport_timeout_and_network_errors_are_structured_without_requests(self) -> None:
-        with patch("e4.clients.urllib.request.urlopen", side_effect=TimeoutError("socket timed out")):
+        with patch("LegoRCA.clients.urllib.request.urlopen", side_effect=TimeoutError("socket timed out")):
             with self.assertRaises(ModelClientError) as timeout_error:
                 self._openai(api_key="key").complete("prompt")
         self.assertEqual(timeout_error.exception.stage, "transport")
         self.assertEqual(timeout_error.exception.provider, "OpenAI")
 
-        with patch("e4.clients.urllib.request.urlopen", side_effect=OSError("connection refused")):
+        with patch("LegoRCA.clients.urllib.request.urlopen", side_effect=OSError("connection refused")):
             with self.assertRaises(ModelClientError) as network_error:
                 self._ollama().complete("prompt")
         self.assertEqual(network_error.exception.stage, "transport")

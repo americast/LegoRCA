@@ -6,7 +6,7 @@ from dataclasses import fields
 from inspect import signature
 from typing import get_type_hints
 
-from e4.sandbox.views import (
+from LegoRCA.sandbox.views import (
     AggregateRowView,
     AggregateView,
     AggregateGroupView,
